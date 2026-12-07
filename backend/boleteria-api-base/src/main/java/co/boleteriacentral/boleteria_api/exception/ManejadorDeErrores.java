@@ -47,4 +47,11 @@ public class ManejadorDeErrores {
         ErrorResponse error = new ErrorResponse(400, ex.getMessage(), Map.of());
         return ResponseEntity.badRequest().body(error);
     }
+
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<ErrorResponse> credencialesInvalidas(CredencialesInvalidasException ex) {
+        ErrorResponse error = new ErrorResponse(401, ex.getMessage(), Map.of());
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+    }
 }
